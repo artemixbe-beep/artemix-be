@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="ARTEMIX conçoit des sites web modernes, rapides et adaptés aux mobiles pour les indépendants, commerces et PME.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARTEMIX — Des sites web qui donnent envie de vous choisir">
+  <meta property="og:description" content="Création de sites vitrines et expériences web sur mesure pour les professionnels.">
+  <meta property="og:locale" content="fr_BE">
+  <title>ARTEMIX — Création de sites web pour professionnels</title>
+  <style>
+    :root {
+      --bg: #f4f3ed;
+      --surface: #fffefa;
+      --surface-2: #e9eee7;
+      --ink: #17231c;
+      --muted: #647168;
+      --line: rgba(23,35,28,.13);
+      --accent: #b7ef72;
+      --accent-strong: #8dcf43;
+      --dark: #101713;
+      --dark-2: #1b2820;
+      --radius: 22px;
+      --radius-sm: 13px;
+      --shadow: 0 24px 70px rgba(18,31,22,.10);
+      --max: 1160px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+    body, button, input, textarea, select { font-family: var(--font); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent-strong); outline-offset: 3px;
+    }
+    img, svg { max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--accent-strong); }
+    .section { padding: 108px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,h3 { letter-spacing: -.045em; line-height: 1.05; }
+    h1 { font-size: clamp(3rem, 7vw, 6.5rem); max-width: 850px; margin: 25px 0; }
+    h2 { font-size: clamp(2.3rem, 5vw, 4.3rem); max-width: 760px; margin: 17px 0 0; }
+    h3 { font-size: 1.35rem; }
+    .lead { max-width: 620px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 50px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--dark); font-weight: 800; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); background: #c9f69a; }
+    .btn-dark { background: var(--dark); color: white; }
+    .btn-dark:hover { background: #293a2e; }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface); }
+    .text-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+    .nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 950; letter-spacing: .12em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--accent); color: var(--dark); font-size: .9rem; letter-spacing: -.08em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--ink); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; padding: 95px 0 85px; background: var(--dark); color: #f6f7f1; }
+    .hero::before { content: ""; position: absolute; width: 620px; height: 620px; border: 1px solid rgba(183,239,114,.18); border-radius: 50%; right: -210px; top: -260px; box-shadow: 0 0 0 70px rgba(183,239,114,.025), 0 0 0 140px rgba(183,239,114,.02); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 50px; }
+    .hero .eyebrow { color: #b8c5ba; }
+    .hero h1 span { color: var(--accent); }
+    .hero .lead { color: #b8c5ba; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero .btn-ghost { border-color: rgba(255,255,255,.22); color: white; }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,.08); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: #b8c5ba; font-size: .85rem; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(183,239,114,.13); }
+    .demo-window { position: relative; padding: 17px; border: 1px solid rgba(255,255,255,.16); border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035)); box-shadow: 0 35px 100px rgba(0,0,0,.25); transform: rotate(1.5deg); }
+    .window-bar { display: flex; align-items: center; gap: 6px; padding: 2px 3px 15px; }
+    .window-bar i { width: 7px; height: 7px; background: rgba(255,255,255,.38); border-radius: 50%; }
+    .window-label { margin-left: auto; color: #9eafa2; font-size: .68rem; }
+    .prompt { padding: 13px 15px; border-radius: 13px; background: rgba(0,0,0,.28); color: #d7e1d8; font-size: .78rem; }
+    .prompt b { color: var(--accent); }
+    .build-line { display: flex; gap: 8px; align-items: center; margin: 13px 2px; color: #b8c5ba; font-size: .72rem; }
+    .build-line::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.4s infinite; }
+    .mini-site { overflow: hidden; border-radius: 14px; background: #f5f4ec; color: #17231c; padding: 16px; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; font-size: .65rem; font-weight: 900; }
+    .mini-nav span:last-child { padding: 5px 9px; border-radius: 20px; background: #b7ef72; }
+    .mini-content { display: grid; grid-template-columns: 1fr .75fr; gap: 12px; align-items: center; padding: 24px 0 12px; }
+    .mini-content strong { display: block; font-size: clamp(1.3rem, 3vw, 2rem); line-height: .98; letter-spacing: -.06em; }
+    .mini-content small { display: block; color: #667267; font-size: .6rem; margin-top: 9px; }
+    .mini-visual { height: 115px; border-radius: 11px; background: radial-gradient(circle at 60% 40%, #f8c56d 0 17%, transparent 18%), linear-gradient(140deg, #d6e5c7, #73956f); position: relative; overflow: hidden; }
+    .mini-visual::after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 16px solid rgba(255,255,255,.35); right: -25px; bottom: -55px; }
+    .mini-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+    .mini-cards span { height: 35px; border-radius: 7px; background: #e5e9dd; }
+    .hero-stats { display: flex; gap: 34px; margin-top: 48px; }
+    .hero-stats strong { display: block; color: var(--accent); font-size: 1.45rem; letter-spacing: -.05em; }
+    .hero-stats span { color: #aab8ad; font-size: .75rem; }
+    @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .service-card { min-height: 245px; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: transform .25s, box-shadow .25s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .icon-box { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 27px; border-radius: 13px; background: var(--surface-2); color: var(--ink); }
+    .icon-box svg { width: 22px; height: 22px; }
+    .service-card p { color: var(--muted); margin-bottom: 0; font-size: .94rem; }
+    .method { background: var(--surface-2); }
+    .method-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 65px; align-items: start; }
+    .steps { display: grid; gap: 9px; }
+    .step { width: 100%; text-align: left; padding: 20px 22px; display: grid; grid-template-columns: 42px 1fr 22px; align-items: center; gap: 14px; border: 1px solid transparent; border-radius: 16px; background: transparent; color: var(--ink); cursor: pointer; }
+    .step[aria-expanded="true"] { background: var(--surface); border-color: var(--line); box-shadow: 0 10px 30px rgba(18,31,22,.05); }
+    .step-num { color: #7d8b7f; font-size: .8rem; font-weight: 900; }
+    .step-title { display: block; font-weight: 850; }
+    .step-sub { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
+    .step-detail { display: none; padding: 0 25px 20px 78px; color: var(--muted); font-size: .9rem; }
+    .step-detail.open { display: block; animation: appear .25s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+	    .method-note { padding: 25px; border-radius: var(--radius); background: var(--dark); color: white; margin-top: 25px; }
+    .method-note p { color: #b8c5ba; font-size: .9rem; margin-bottom: 0; }
+    .pricing { background: var(--dark); color: white; }
+    .pricing .eyebrow { color: #b8c5ba; }
+    .pricing .lead { color: #b8c5ba; }
+    .price-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; margin-bottom: 65px; }
+    .price-card { position: relative; padding: 27px; border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); background: rgba(255,255,255,.045); }
+    .price-card.featured { background: var(--accent); color: var(--dark); border-color: var(--accent); transform: translateY(-9px); }
+    .price-card .tag { display: inline-block; padding: 5px 9px; border-radius: 20px; background: rgba(255,255,255,.12); font-size: .7rem; font-weight: 850; }
+    .price-card.featured .tag { background: rgba(16,23,19,.1); }
+    .price-card h3 { margin: 18px 0 8px; }
+    .price { font-size: 2.5rem; font-weight: 950; letter-spacing: -.07em; }
+    .price small { font-size: .8rem; letter-spacing: 0; font-weight: 600; opacity: .7; }
+    .price-card p { min-height: 48px; color: #b8c5ba; font-size: .87rem; }
+    .price-card.featured p { color: #43533e; }
+    .feature-list { list-style: none; padding: 0; margin: 20px 0 25px; font-size: .86rem; }
+    .feature-list li { padding: 7px 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .price-card.featured .feature-list li { border-color: rgba(16,23,19,.15); }
+    .price-card .btn { width: 100%; }
+    .price-card:not(.featured) .btn { background: transparent; border-color: rgba(255,255,255,.28); color: white; }
+    .price-card:not(.featured) .btn:hover { background: rgba(255,255,255,.1); }
+    .price-card.featured .btn { background: var(--dark); color: white; }
+    .quote-box { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; padding: 35px; border-radius: var(--radius); background: #1b2820; }
+    .quote-box h3 { font-size: 1.8rem; }
+    .quote-box p { color: #b8c5ba; font-size: .9rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #d7e1d8; font-size: .78rem; font-weight: 750; }
+    .field input,.field select { width: 100%; min-height: 46px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: #101713; color: white; padding: 10px 12px; }
+    .check-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .check { display: flex; gap: 8px; align-items: center; color: #d7e1d8; font-size: .82rem; }
+    .check input { accent-color: var(--accent-strong); }
+    .estimate { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 17px; border-radius: 13px; background: rgba(183,239,114,.1); }
+    .estimate span { color: #b8c5ba; font-size: .8rem; }
+    .estimate strong { color: var(--accent); font-size: 1.8rem; letter-spacing: -.05em; }
+    .estimate-note { color: #9eafa2; font-size: .73rem; margin: 10px 0 0; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .filter { border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; background: transparent; color: var(--muted); font-size: .8rem; font-weight: 800; cursor: pointer; }
+    .filter.active,.filter:hover { background: var(--dark); border-color: var(--dark); color: white; }
+    .project { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .project[hidden] { display: none; }
+    .project-art { min-height: 220px; display: grid; place-items: center; padding: 20px; background: #dce8d7; }
+    .project:nth-child(2) .project-art { background: #eadfd1; }
+    .project:nth-child(3) .project-art { background: #dce1e8; }
+    .mock-browser { width: 100%; max-width: 290px; overflow: hidden; border: 5px solid rgba(255,255,255,.7); border-radius: 12px; background: #fffefa; box-shadow: 0 15px 35px rgba(0,0,0,.13); transform: rotate(-2deg); }
+    .mock-top { height: 14px; background: #f0f0eb; border-bottom: 1px solid #e6e7df; }
+    .mock-body { padding: 15px; }
+    .mock-logo { font-size: .55rem; font-weight: 950; letter-spacing: .12em; }
+    .mock-head { margin: 22px 0 8px; font-size: 1.4rem; line-height: .95; letter-spacing: -.07em; font-weight: 950; }
+    .mock-copy { width: 75%; height: 5px; background: #dfe4dc; border-radius: 5px; margin: 5px 0; }
+    .mock-button { display: inline-block; width: 65px; height: 17px; margin-top: 9px; border-radius: 20px; background: #b7ef72; }
+    .mock-blocks { display: flex; gap: 6px; margin-top: 16px; }
+    .mock-blocks i { height: 42px; flex: 1; border-radius: 5px; background: #e9eee7; }
+    .project-info { padding: 21px; }
+    .project-meta { color: var(--muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .project-info h3 { margin: 8px 0; }
+    .project-info p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+    .concept-note { margin-top: 22px; color: var(--muted); font-size: .82rem; }
+    .trust { background: var(--surface-2); }
+    .trust-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .trust-card { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+    .trust-card p { color: var(--muted); font-size: .9rem; }
+    .trust-card ul { padding-left: 19px; margin-bottom: 0; color: var(--muted); font-size: .87rem; }
+    .trust-card li { margin: 7px 0; }
+    .ai-review { grid-column: 1/-1; background: var(--dark); color: white; }
+    .ai-review p,.ai-review ul { color: #b8c5ba; }
+    .ai-review .icon-box { background: rgba(183,239,114,.13); color: var(--accent); }
+    .faq-list { max-width: 850px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; font-weight: 850; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--accent-strong); font-size: 1.4rem; line-height: 1; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer { max-width: 720px; padding: 0 35px 22px 0; color: var(--muted); font-size: .93rem; }
+    .contact { background: var(--dark); color: white; }
+    .contact .eyebrow { color: #b8c5ba; }
+    .contact .lead { color: #b8c5ba; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; }
+    .contact-details { display: grid; gap: 17px; margin-top: 35px; }
+    .contact-line { display: flex; gap: 13px; align-items: center; color: #d7e1d8; }
+    .contact-line span:first-child { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: rgba(183,239,114,.12); color: var(--accent); }
+    .contact-form { padding: 28px; border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); background: rgba(255,255,255,.05); }
+    .contact-form .field label { color: #d7e1d8; }
+    .contact-form input,.contact-form textarea,.contact-form select { width: 100%; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: #101713; color: white; padding: 12px; }
+    .contact-form textarea { min-height: 125px; resize: vertical; }
+    .contact-form .field { margin-bottom: 14px; }
+    .form-hint { color: #9eafa2; font-size: .74rem; margin: 12px 0 0; }
+    .footer { padding: 28px 0; background: #0b100d; color: #aab8ad; font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .legal { padding: 30px 0 70px; color: var(--muted); font-size: .78rem; }
+    .legal details { max-width: 850px; }
+    .legal summary { cursor: pointer; font-weight: 800; }
+    .legal p { margin: 12px 0 0; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111813; --surface: #19231c; --surface-2: #202d24; --ink: #f0f4ed; --muted: #aab8ad; --line: rgba(240,244,237,.14); --shadow: 0 24px 70px rgba(0,0,0,.25); }
+      .nav { background: rgba(17,24,19,.88); }
+      .icon-box { background: #26352a; }
+      .project { background: var(--surface); }
+      .project-art { filter: brightness(.83); }
+      .mock-browser { filter: brightness(1.08); }
+      .filter.active,.filter:hover { background: var(--accent); color: var(--dark); border-color: var(--accent); }
+      .btn-ghost { color: var(--ink); }
+      .step[aria-expanded="true"] { background: var(--surface); }
+      .method-note { background: #0b100d; }
+    }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 22px 24px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .hero-grid,.method-layout,.contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 40px; }
+      .service-grid,.price-cards,.projects-grid { grid-template-columns: 1fr 1fr; }
+      .quote-box { grid-template-columns: 1fr; }
+      .contact-grid { gap: 35px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .section { padding: 75px 0; }
+      .section-head { display: block; }
+      .service-grid,.price-cards,.projects-grid,.trust-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .hero { padding: 70px 0; }
+      .hero-stats { gap: 18px; flex-wrap: wrap; }
+      .quote-box { padding: 22px; }
+      .contact-form { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#accueil"><span class="brand-mark">A</span>ARTEMIX</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#methode">Méthode</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn nav-cta" href="#contact">Parlons de votre projet ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Création web · Hainaut · Belgique</span>
+          <h1>Votre activité mérite un site <span>à sa hauteur.</span></h1>
+          <p class="lead">ARTEMIX crée des sites web modernes, élégants et performants pour les indépendants et les entreprises. Une présence en ligne professionnelle, accessible et adaptée à vos ambitions.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Parler de mon projet ↗</a>
+            <a class="btn btn-ghost" href="#realisations">Voir les concepts</a>
+          </div>
+          <div class="hero-note"><span class="status-dot"></span> Des solutions web pensées pour votre activité.</div>
+          <div class="hero-stats">
+            <div><strong>100%</strong><span>sur mesure</span></div>
+            <div><strong>Mobile</strong><span>et ordinateur</span></div>
+            <div><strong>Clair</strong><span>et professionnel</span></div>
+          </div>
+        </div>
+        <div class="demo-window">
+          <div class="window-bar"><i></i><i></i><i></i><span class="window-label">aperçu.artemix.be</span></div>
+          <div class="prompt">Créer une expérience web <b>élégante</b>, simple et efficace.</div>
+          <div class="build-line">Conception de votre univers digital</div>
+          <div class="mini-site">
+            <div class="mini-nav"><span>VOTRE ENTREPRISE</span><span>CONTACT</span></div>
+            <div class="mini-content"><div><strong>Bienvenue<br>chez vous.</strong><small>Un site à votre image.</small></div><div class="mini-visual"></div></div>
+            <div class="mini-cards"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="eyebrow">Ce que je propose</span><h2>Un site utile, pas juste joli.</h2></div><p class="lead">Une vitrine claire pour présenter votre savoir-faire, rassurer vos clients et faciliter la prise de contact.</p></div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="icon-box">✦</div><h3>Sites vitrines</h3><p>Présentez vos services, vos réalisations, vos horaires et vos coordonnées dans un site professionnel.</p></article>
+          <article class="service-card reveal"><div class="icon-box">▦</div><h3>Sites sur mesure</h3><p>Une expérience adaptée à votre activité, votre identité et les besoins de vos clients.</p></article>
+          <article class="service-card reveal"><div class="icon-box">↗</div><h3>Refonte web</h3><p>Modernisez votre présence en ligne avec une structure plus claire et une navigation agréable.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODE -->
+    <section class="section method" id="methode">
+      <div class="wrap method-layout">
+        <div class="reveal"><span class="eyebrow">Une méthode simple</span><h2>De votre idée à votre site.</h2><p class="lead">Chaque étape est expliquée avant d'avancer. Vous gardez une vision claire du projet.</p>
+          <div class="method-note"><h3>Un projet bien cadré</h3><p>On définit ensemble les objectifs, les fonctionnalités, le budget et les délais avant la réalisation.</p></div>
+        </div>
+        <div class="steps reveal">
+          <button class="step" aria-expanded="true" aria-controls="step1"><span class="step-num">01</span><span><span class="step-title">Échange</span><span class="step-sub">Comprendre votre activité</span></span><span>＋</span></button>
+          <div class="step-detail open" id="step1">Nous discutons de votre activité, de vos clients et de ce que vous souhaitez obtenir avec votre site.</div>
+          <button class="step" aria-expanded="false" aria-controls="step2"><span class="step-num">02</span><span><span class="step-title">Proposition</span><span class="step-sub">Définir le projet et le prix</span></span><span>＋</span></button>
+          <div class="step-detail" id="step2">Vous recevez une proposition claire avec les pages, les options, le budget et les délais envisagés.</div>
+          <button class="step" aria-expanded="false" aria-controls="step3"><span class="step-num">03</span><span><span class="step-title">Création</span><span class="step-sub">Construire et ajuster</span></span><span>＋</span></button>
+          <div class="step-detail" id="step3">Le site est construit, puis présenté pour recueillir vos retours et effectuer les corrections prévues.</div>
+          <button class="step" aria-expanded="false" aria-controls="step4"><span class="step-num">04</span><span><span class="step-title">Mise en ligne</span><span class="step-sub">Vérifier et publier</span></span><span>＋</span></button>
+          <div class="step-detail" id="step4">Après validation, le site est préparé pour sa publication et les accès convenus vous sont transmis.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFS -->
+    <section class="section pricing" id="tarifs">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="eyebrow">Des bases transparentes</span><h2>Un budget adapté au projet.</h2></div><p class="lead">Les tarifs ci-dessous sont des prix de départ. Le prix final peut varier selon vos besoins, les fonctionnalités et la complexité du projet. Chaque demande fait l'objet d'un devis personnalisé.</p></div>
+        <div class="price-cards">
+          <article class="price-card reveal"><span class="tag">Essentiel</span><h3>Site vitrine</h3><div class="price">390 €</div><p>Pour présenter votre activité et vos services.</p><ul class="feature-list"><li>Structure claire</li><li>Design adapté</li><li>Version mobile</li><li>Contact</li></ul><button class="btn" data-plan="starter">Choisir ce forfait</button></article>
+          <article class="price-card featured reveal"><span class="tag">Populaire</span><h3>Site professionnel</h3><div class="price">590 €</div><p>Pour développer votre présence en ligne.</p><ul class="feature-list"><li>Plusieurs pages</li><li>Design personnalisé</li><li>Version mobile</li><li>Optimisation de base</li></ul><button class="btn" data-plan="business">Choisir ce forfait</button></article>
+          <article class="price-card reveal"><span class="tag">Avancé</span><h3>Site premium</h3><div class="price">890 €</div><p>Pour un projet avec davantage de contenu.</p><ul class="feature-list"><li>Structure avancée</li><li>Design sur mesure</li><li>Options complémentaires</li><li>Accompagnement</li></ul><button class="btn" data-plan="premium">Choisir ce forfait</button></article>
+        </div>
+        <div class="quote-box reveal">
+          <div><span class="eyebrow">Simulateur indicatif</span><h3>Estimez votre projet.</h3><p>Choisissez les éléments souhaités pour obtenir une première estimation. Le devis définitif sera confirmé après échange.</p></div>
+          <div>
+            <div class="form-grid">
+              <div class="field"><label for="siteType">Type de site</label><select id="siteType"><option value="vitrine">Site vitrine</option><option value="commerce">Boutique en ligne</option><option value="refonte">Refonte de site</option></select></div>
+              <div class="field"><label for="pages">Nombre de pages</label><select id="pages"><option value="1">1 page</option><option value="2">2 à 4 pages</option><option value="3">5 à 7 pages</option><option value="4">8 pages et plus</option></select></div>
+              <div class="field full"><label>Options</label><div class="check-options">
+                <label class="check"><input type="checkbox" value="reservation"> Réservation</label>
+                <label class="check"><input type="checkbox" value="blog"> Blog</label>
+                <label class="check"><input type="checkbox" value="multi"> Multilingue</label>
+                <label class="check"><input type="checkbox" value="seo"> SEO renforcé</label>
+              </div></div>
+              <div class="field full"><label class="check"><input type="checkbox" id="maintenance"> Ajouter une maintenance mensuelle</label></div>
+            </div>
+            <div class="estimate"><span>Estimation indicative</span><strong id="estimatePrice">390 €</strong></div>
+            <p id="maintenanceText" class="estimate-note">Sans maintenance</p>
+            <p class="estimate-note">Estimation hors TVA éventuelle, nom de domaine, hébergement, licences, frais de paiement et services tiers. Une boutique en ligne nécessite un cadrage avant devis définitif.</p>
+            <button class="btn" id="quoteButton" type="button" style="margin-top:16px;width:100%">Demander ce devis ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+	    <!-- REALISATIONS -->
+    <section class="section" id="realisations">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Quelques concepts</span><h2>Des idées qui prennent forme.</h2></div>
+          <p class="lead">Découvrez quelques exemples fictifs réalisés pour illustrer les possibilités de création d'ARTEMIX.</p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="filter active" data-filter="all">Tous les projets</button>
+          <button class="filter" data-filter="food">Restauration</button>
+          <button class="filter" data-filter="service">Services</button>
+          <button class="filter" data-filter="auto">Automobile</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project reveal" data-category="food">
+            <div class="project-art">
+              <div class="mock-browser">
+                <div class="mock-top"></div>
+                <div class="mock-body">
+                  <div class="mock-logo">LA FRITERIE</div>
+                  <div class="mock-head">Le goût<br>du vrai.</div>
+                  <div class="mock-copy"></div><div class="mock-copy"></div>
+                  <span class="mock-button"></span>
+                  <div class="mock-blocks"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <span class="project-meta">Restauration · Concept fictif</span>
+              <h3>Friterie</h3>
+              <p>Un site chaleureux pour présenter une carte, les horaires et les coordonnées d'une friterie.</p>
+              <a class="text-link" href="demos%20test%20n%C2%B01/friterie.html">Voir la démonstration ↗</a>
+              <p class="concept-note">Exemple fictif créé par ARTEMIX, non réalisé pour un client réel.</p>
+            </div>
+          </article>
+
+          <article class="project reveal" data-category="service">
+            <div class="project-art">
+              <div class="mock-browser">
+                <div class="mock-top"></div>
+                <div class="mock-body">
+                  <div class="mock-logo">STUDIO BEAUTÉ</div>
+                  <div class="mock-head">Révélez<br>votre style.</div>
+                  <div class="mock-copy"></div><div class="mock-copy"></div>
+                  <span class="mock-button"></span>
+                  <div class="mock-blocks"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <span class="project-meta">Beauté · Concept fictif</span>
+              <h3>Salon de coiffure</h3>
+              <p>Une présentation élégante des prestations, des tarifs et des informations pratiques.</p>
+              <a class="text-link" href="demos%20test%20n%C2%B01/coiffure.html">Voir la démonstration ↗</a>
+              <p class="concept-note">Exemple fictif créé par ARTEMIX, non réalisé pour un client réel.</p>
+            </div>
+          </article>
+
+          <article class="project reveal" data-category="auto">
+            <div class="project-art">
+              <div class="mock-browser">
+                <div class="mock-top"></div>
+                <div class="mock-body">
+                  <div class="mock-logo">GARAGE PERFORMANCE</div>
+                  <div class="mock-head">Votre voiture<br>entre de bonnes mains.</div>
+                  <div class="mock-copy"></div><div class="mock-copy"></div>
+                  <span class="mock-button"></span>
+                  <div class="mock-blocks"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <span class="project-meta">Automobile · Concept fictif</span>
+              <h3>Garage automobile</h3>
+              <p>Un site moderne pour présenter les services d'un garage et faciliter les demandes de rendez-vous.</p>
+              <a class="text-link" href="demos%20test%20n%C2%B01/auto.html">Voir la démonstration ↗</a>
+              <p class="concept-note">Exemple fictif créé par ARTEMIX, non réalisé pour un client réel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENTS -->
+    <section class="section trust" id="engagements">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Nos engagements</span><h2>Du sérieux à chaque étape.</h2></div>
+          <p class="lead">Un accompagnement accessible, une communication claire et un projet construit autour de vos besoins.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card reveal">
+            <div class="icon-box">✓</div>
+            <h3>Un site adapté</h3>
+            <p>Votre site est pensé pour votre activité et vos visiteurs.</p>
+            <ul><li>Design cohérent</li><li>Navigation simple</li><li>Adaptation mobile</li></ul>
+          </article>
+          <article class="trust-card reveal">
+            <div class="icon-box">◇</div>
+            <h3>Une relation claire</h3>
+            <p>Vous savez ce qui est prévu et ce qui est compris dans votre projet.</p>
+            <ul><li>Devis personnalisé</li><li>Étapes expliquées</li><li>Échanges réguliers</li></ul>
+          </article>
+          <article class="trust-card ai-review reveal">
+            <div class="icon-box">✦</div>
+            <h3>La technologie au service de vos idées</h3>
+            <p>ARTEMIX utilise des outils modernes, notamment l'intelligence artificielle, pour accompagner la conception et la réalisation de projets web.</p>
+            <ul><li>Outils de conception modernes</li><li>Travail adapté à chaque demande</li><li>Vérification et ajustements avant livraison</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Questions fréquentes</span><h2>Vous avez des questions ?</h2></div>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Combien coûte la création d'un site web ?</summary>
+            <div class="faq-answer">Les prix affichés sont des tarifs de départ. Le montant final dépend du nombre de pages, des fonctionnalités, du contenu et de la complexité. Un devis personnalisé est proposé avant de commencer.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Combien de temps faut-il pour créer mon site ?</summary>
+            <div class="faq-answer">Le délai dépend de la taille du projet et de la disponibilité des informations nécessaires. Il est précisé lors de la proposition de devis.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Mon site sera-t-il adapté aux téléphones ?</summary>
+            <div class="faq-answer">Oui, les sites sont conçus pour s'adapter aux téléphones, tablettes et ordinateurs.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Est-ce que je peux demander des modifications ?</summary>
+            <div class="faq-answer">Oui. Les ajustements prévus sont définis ensemble au début du projet et précisés dans le devis.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Le nom de domaine et l'hébergement sont-ils compris ?</summary>
+            <div class="faq-answer">Ils sont étudiés selon le projet et les besoins. Les éventuels frais de domaine, d'hébergement et de services tiers sont précisés dans le devis.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Est-ce que je peux vous contacter avant de commander ?</summary>
+            <div class="faq-answer">Bien sûr ! Vous pouvez utiliser le formulaire, envoyer un message WhatsApp ou appeler ARTEMIX pour discuter de votre projet.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Parlons de votre projet</span><h2>Votre prochain site commence ici.</h2></div>
+          <p class="lead">Décrivez-nous votre idée. ARTEMIX vous répondra pour discuter de vos besoins et préparer une proposition adaptée.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <h3>Contactez ARTEMIX</h3>
+            <p class="lead">Un premier échange ne vous engage à rien.</p>
+            <div class="contact-details">
+              <div class="contact-line">
+                <span>✉</span>
+                <a href="mailto:artemix.be@gmail.com">artemix.be@gmail.com</a>
+              </div>
+              <div class="contact-line">
+                <span>☎</span>
+                <a href="tel:+32493723504">0493 72 35 04</a>
+              </div>
+              <div class="contact-line">
+                <span>⌖</span>
+                <span>Province du Hainaut · Belgique</span>
+              </div>
+              <div class="contact-line">
+                <span>↗</span>
+                <a href="https://wa.me/32493723504?text=Bonjour%20ARTEMIX%2C%20je%20souhaite%20un%20renseignement%20sur%20la%20cr%C3%A9ation%20d%27un%20site%20web." target="_blank" rel="noopener">Contacter ARTEMIX sur WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm"
+            action="https://formsubmit.co/artemix.be@gmail.com"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <input type="hidden" name="_subject" value="Nouvelle demande de devis ARTEMIX">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Votre nom *</label>
+                <input id="name" name="name" autocomplete="name" required placeholder="Nom et prénom">
+              </div>
+
+              <div class="field">
+                <label for="email">Votre e-mail *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.be">
+              </div>
+
+              <div class="field">
+                <label for="phone">Votre téléphone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Votre numéro">
+              </div>
+
+              <div class="field">
+                <label for="company">Entreprise</label>
+                <input id="company" name="company" autocomplete="organization" placeholder="Nom de votre entreprise">
+              </div>
+
+              <div class="field full">
+                <label for="projectType">Type de projet</label>
+                <select id="projectType" name="type_de_projet">
+                  <option value="Site vitrine">Site vitrine</option>
+                  <option value="Boutique en ligne">Boutique en ligne</option>
+                  <option value="Refonte de site">Refonte de site existant</option>
+                  <option value="Autre projet">Autre projet</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="budget">Budget envisagé</label>
+                <select id="budget" name="budget">
+                  <option value="À discuter">Je souhaite en discuter</option>
+                  <option value="Moins de 500 €">Moins de 500 €</option>
+                  <option value="500 à 1000 €">500 à 1 000 €</option>
+                  <option value="1000 à 2000 €">1 000 à 2 000 €</option>
+                  <option value="Plus de 2000 €">Plus de 2 000 €</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="message">Décrivez votre projet *</label>
+                <textarea id="message" name="message" required placeholder="Quel type de site souhaitez-vous ? De quoi avez-vous besoin ?"></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="attachment">Ajouter un fichier (facultatif)</label>
+                <input id="attachment" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx">
+                <p class="form-hint">Formats acceptés : PDF, images et documents Word. Taille totale maximale : 10 Mo.</p>
+              </div>
+            </div>
+
+            <button class="btn" type="submit" style="width:100%;margin-top:12px">Envoyer ma demande de devis ↗</button>
+            <p class="form-hint">Les informations saisies sont transmises à ARTEMIX via FormSubmit afin de traiter votre demande. N'ajoutez pas de données confidentielles dans le formulaire.</p>
+            <p class="form-hint">L'envoi nécessite une connexion Internet et l'activation initiale de l'adresse e-mail auprès de FormSubmit.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#accueil"><span class="brand-mark">A</span>ARTEMIX</a>
+      <span>© <span id="year"></span> ARTEMIX. Tous droits réservés.</span>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="wrap legal">
+    <details>
+      <summary>Informations et transparence</summary>
+      <p>Les exemples présentés dans le portfolio sont des concepts fictifs destinés à illustrer les possibilités de création. Les tarifs indiqués sont des prix de départ et peuvent évoluer en fonction des besoins et de la complexité du projet. Les conditions définitives sont précisées dans le devis.</p>
+      <p>Les demandes envoyées via le formulaire sont traitées par le service FormSubmit pour être transmises à ARTEMIX. Les fichiers joints sont soumis aux limites du service.</p>
+    </details>
+  </div>
+
+  <script>
+    // CONFIGURATION ARTEMIX
+    const CONFIG = {
+      brand: "ARTEMIX",
+      contactEmail: "artemix.be@gmail.com",
+      phone: "0493723504",
+      region: "Province du Hainaut",
+      currency: "€",
+
+      basePrices: {
+        vitrine: 390,
+        commerce: 950,
+        refonte: 490
+      },
+
+      pagePrices: {
+        "1": 0,
+        "2": 100,
+        "3": 220,
+        "4": 350
+      },
+
+      optionPrices: {
+        reservation: 150,
+        blog: 90,
+        multi: 180,
+        seo: 120
+      },
+
+      maintenancePrices: {
+        starter: 19,
+        business: 29,
+        premium: 39
+      }
+    };
+
+    // MENU MOBILE
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // ANIMATIONS AU DÉFILEMENT
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // ÉTAPES DE LA MÉTHODE
+    document.querySelectorAll(".step").forEach(button => {
+      button.addEventListener("click", () => {
+        const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+        document.querySelectorAll(".step").forEach(item => {
+          item.setAttribute("aria-expanded", "false");
+        });
+
+        document.querySelectorAll(".step-detail").forEach(item => {
+          item.classList.remove("open");
+        });
+
+        if (!wasOpen) {
+          button.setAttribute("aria-expanded", "true");
+          const detail = document.getElementById(button.getAttribute("aria-controls"));
+          if (detail) detail.classList.add("open");
+        }
+      });
+    });
+
+    // FILTRES DES RÉALISATIONS
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        document.querySelectorAll(".project").forEach(project => {
+          project.hidden = filter !== "all" && project.dataset.category !== filter;
+        });
+      });
+    });
+
+    // CALCULATEUR DE DEVIS
+    const siteType = document.getElementById("siteType");
+    const pages = document.getElementById("pages");
+    const maintenance = document.getElementById("maintenance");
+    const estimatePrice = document.getElementById("estimatePrice");
+    const maintenanceText = document.getElementById("maintenanceText");
+
+    function calculateEstimate() {
+      let total = CONFIG.basePrices[siteType.value] || 0;
+
+      total += CONFIG.pagePrices[pages.value] || 0;
+
+      document.querySelectorAll(".quote-box input[type='checkbox'][value]:checked").forEach(option => {
+        total += CONFIG.optionPrices[option.value] || 0;
+      });
+
+      const maintenancePrice = maintenance.checked
+        ? CONFIG.maintenancePrices.business
+        : 0;
+
+      estimatePrice.textContent = total.toLocaleString("fr-BE") + " €";
+
+      maintenanceText.textContent = maintenance.checked
+        ? "Maintenance indicative : " + maintenancePrice + " €/mois en supplément."
+        : "Sans maintenance.";
+
+      return total;
+    }
+
+    [siteType, pages, maintenance].forEach(element => {
+      element.addEventListener("change", calculateEstimate);
+    });
+
+    document.querySelectorAll(".quote-box input[type='checkbox'][value]").forEach(element => {
+      element.addEventListener("change", calculateEstimate);
+    });
+
+    // CHOIX D'UN FORFAIT
+    document.querySelectorAll("[data-plan]").forEach(button => {
+      button.addEventListener("click", () => {
+        const plans = {
+          starter: "vitrine",
+          business: "vitrine",
+          premium: "commerce"
+        };
+
+        siteType.value = plans[button.dataset.plan] || "vitrine";
+        calculateEstimate();
+
+        document.getElementById("quoteButton").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+    });
+
+    // PRÉPARER UNE DEMANDE DE DEVIS
+    document.getElementById("quoteButton").addEventListener("click", () => {
+      const total = calculateEstimate();
+
+      const selectedOptions = Array.from(
+        document.querySelectorAll(".quote-box input[type='checkbox'][value]:checked")
+      ).map(option => option.parentElement.textContent.trim());
+
+      const projectNames = {
+        vitrine: "Site vitrine",
+        commerce: "Boutique en ligne",
+        refonte: "Refonte de site"
+      };
+
+      const message = document.getElementById("message");
+
+      message.value =
+        "Bonjour ARTEMIX,\n\n" +
+        "Je souhaite obtenir un devis pour mon projet.\n\n" +
+        "Type de projet : " + projectNames[siteType.value] + "\n" +
+        "Nombre de pages : " + pages.options[pages.selectedIndex].text + "\n" +
+        "Options : " + (selectedOptions.length ? selectedOptions.join(", ") : "Aucune") + "\n" +
+        "Maintenance : " + (maintenance.checked ? "Oui" : "Non") + "\n" +
+        "Estimation indicative : " + total + " €\n\n" +
+        "Merci de me recontacter pour discuter de mon projet.";
+
+      document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      message.focus({ preventScroll: true });
+    });
+
+    // ANNÉE AUTOMATIQUE
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // INITIALISATION
+    calculateEstimate();
+  </script>
+</body>
+</html>

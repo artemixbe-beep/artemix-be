@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Studio Léa, salon de coiffure et beauté.">
+<title>Studio Léa — Salon de coiffure</title>
+
+<style>
+:root {
+    --ink: #20251f;
+    --muted: #6e756c;
+    --paper: #fbfaf6;
+    --accent: #a87960;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
+}
+
+.top {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    background: rgba(251,250,246,.95);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-weight: 950;
+    letter-spacing: .08em;
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+}
+
+.btn.alt {
+    background: var(--ink);
+}
+
+.hero {
+    padding: 90px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: .74rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    letter-spacing: -.05em;
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.05;
+}
+
+.lead {
+    font-size: 1.13rem;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 27px;
+}
+
+.visual {
+    min-height: 390px;
+    border-radius: 30px;
+    background: linear-gradient(145deg,#e9c69f,#b65b35);
+    display: grid;
+    place-items: center;
+}
+
+.visual-card {
+    background: white;
+    padding: 26px;
+    border-radius: 22px;
+    width: 78%;
+    box-shadow: 0 25px 65px #38201533;
+    transform: rotate(-4deg);
+}
+
+.visual-card strong {
+    display: block;
+    font-size: 2.4rem;
+    line-height: 1;
+    margin: 13px 0;
+}
+
+.section {
+    padding: 78px 0;
+}
+
+.soft {
+    background: #f0eee7;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.card {
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 22px;
+    background: white;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr .8fr;
+    gap: 14px;
+}
+
+.photo {
+    min-height: 210px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#d9b18b,#8a5035);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.photo:nth-child(2) {
+    background: linear-gradient(135deg,#c7d4b8,#687d59);
+}
+
+.photo:nth-child(3) {
+    background: linear-gradient(135deg,#e8d6bd,#aa8061);
+}
+
+.cta {
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.form {
+    padding: 25px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 22px;
+}
+
+.form label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.form textarea {
+    min-height: 95px;
+}
+
+.footer {
+    padding: 27px 0;
+    border-top: 1px solid #ddd;
+    color: var(--muted);
+}
+
+.credit {
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    font-size: .76rem;
+}
+
+.credit a {
+    font-weight: bold;
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+@media(max-width:760px) {
+    .hero-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid3 {
+        grid-template-columns: 1fr;
+    }
+
+    .cta {
+        display: block;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+<div class="wrap nav">
+<a class="logo" href="#accueil">STUDIO LÉA</a>
+
+<nav class="links">
+<a href="#offre">Nos offres</a>
+<a href="#apropos">À propos</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="btn" href="#contact">Nous contacter</a>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+<div class="wrap hero-grid">
+
+<div>
+<span class="eyebrow">Salon de coiffure · Mons</span>
+
+<h1>Révélez votre style.</h1>
+
+<p class="lead">
+Une parenthèse beauté, des gestes précis
+et des conseils qui vous ressemblent.
+</p>
+
+<div class="actions">
+<a class="btn" href="#contact">Demander un rendez-vous</a>
+<a class="btn alt" href="#offre">Découvrir</a>
+</div>
+</div>
+
+<div class="visual">
+<div class="visual-card">
+<small>STUDIO DE BEAUTÉ</small>
+<strong>BEAUTÉ<br>NATURELLE</strong>
+<span>La qualité et l'accueil, tout simplement.</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section soft" id="offre">
+<div class="wrap">
+
+<h2>Votre style, notre savoir-faire.</h2>
+
+<p class="lead">
+Un moment rien qu'à vous, des conseils personnalisés
+et une attention portée à chaque détail.
+</p>
+
+<div class="grid3">
+
+<article class="card">
+<h3>Coupe & brushing</h3>
+<p>Diagnostic, coupe adaptée et mise en forme.</p>
+<div class="price">À partir de 32 €</div>
+</article>
+
+<article class="card">
+<h3>Coloration</h3>
+<p>Des nuances lumineuses et un résultat personnalisé.</p>
+<div class="price">À partir de 55 €</div>
+</article>
+
+<article class="card">
+<h3>Rituel soin</h3>
+<p>Un soin profond pour prendre soin de vos cheveux.</p>
+<div class="price">À partir de 18 €</div>
+</article>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="apropos">
+<div class="wrap">
+
+<h2>Un salon où l'on prend le temps.</h2>
+
+<p class="lead">
+Studio Léa imagine une expérience beauté douce et moderne.
+Notre priorité : comprendre vos envies et vous conseiller
+avec sincérité.
+</p>
+
+<div class="photo-grid">
+<div class="photo">✂️</div>
+<div class="photo">🌿</div>
+<div class="photo">✨</div>
+</div>
+
+</div>
+</section>
+
+<section class="section soft">
+<div class="wrap cta">
+<div>
+<h2>Envie d'un nouveau look ?</h2>
+<p>Demandez votre rendez-vous.</p>
+</div>
+<a class="btn" href="#contact">Prendre rendez-vous</a>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="wrap contact-grid">
+
+<div>
+<h2>On réserve votre moment ?</h2>
+<p class="lead">Indiquez-nous la prestation souhaitée.</p>
+
+<p><strong>Adresse :</strong> 12 rue des Artisans, 7000 Mons</p>
+<p><strong>Téléphone :</strong> 065 00 00 00</p>
+<p>Coordonnées fictives.</p>
+</div>
+
+<form class="form" onsubmit="event.preventDefault();alert('Merci ! Ceci est une démonstration.');">
+
+<h3>Écrivez-nous</h3>
+
+<label>Votre nom</label>
+<input required placeholder="Nom et prénom">
+
+<label>Votre e-mail</label>
+<input type="email" required placeholder="vous@exemple.be">
+
+<label>Votre message</label>
+<textarea required placeholder="Votre message"></textarea>
+
+<button class="btn" style="margin-top:15px" type="submit">
+Envoyer le message
+</button>
+
+</form>
+
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="wrap">
+© 2026 Studio Léa · Concept fictif de salon
+
+<div class="credit">
+Site fictif créé par
+<a href="../artemix-portfolio.html">ARTEMIX</a>.
+<a href="../artemix-portfolio.html#contact">Créer mon site</a>.
+</div>
+</div>
+</footer>
+
+</body>
+</html>

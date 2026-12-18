@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORD AUTO | Garage automobile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: white;
+}
+
+header {
+    background: #0a1016;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #e5a900;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5a900;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #101820 20%, #101820bb 65%, #10182055),
+    linear-gradient(135deg, #344653, #111a22);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #e5a900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin: 20px 0;
+    line-height: 1;
+}
+
+.hero p {
+    color: #c4cbd0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #e5a900;
+    color: #101820;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 30px;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #aeb8bf;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.services {
+    background: #17232d;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #202f3b;
+    padding: 30px;
+    border: 1px solid #344653;
+    border-radius: 8px;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #e5a900;
+}
+
+.card p {
+    color: #c4cbd0;
+    line-height: 1.7;
+}
+
+.vehicles {
+    background: #101820;
+}
+
+.car-card {
+    background: #1c2933;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.car-image {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #425563, #18232c);
+}
+
+.car-info {
+    padding: 25px;
+}
+
+.car-info h3 {
+    margin-bottom: 10px;
+}
+
+.car-info p {
+    color: #aeb8bf;
+    line-height: 1.6;
+}
+
+.price {
+    color: #e5a900;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.about {
+    background: #17232d;
+}
+
+.about-content {
+    max-width: 750px;
+    line-height: 1.9;
+    color: #c4cbd0;
+}
+
+.contact {
+    text-align: center;
+    background: #101820;
+}
+
+.contact p {
+    color: #c4cbd0;
+    margin-top: 15px;
+}
+
+footer {
+    background: #080d12;
+    padding: 30px 8%;
+    color: #8d999f;
+    text-align: center;
+    font-size: 13px;
+}
+
+footer a {
+    color: #e5a900;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 8%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NORD <span>AUTO</span></div>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#vehicules">Véhicules</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <div class="tag">Garage automobile · Mons</div>
+
+        <h1>Votre voiture mérite le meilleur.</h1>
+
+        <p>
+            Entretien, réparation et vente de véhicules.
+            Notre équipe met son savoir-faire à votre service
+            pour vous accompagner sur la route.
+        </p>
+
+        <a href="#contact" class="btn">Prendre rendez-vous</a>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2 class="section-title">Nos services</h2>
+
+    <p class="subtitle">
+        Des solutions adaptées à votre véhicule et à vos besoins.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Entretien</h3>
+            <p>
+                Vidange, filtres, contrôle des niveaux
+                et entretien régulier de votre véhicule.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Réparation</h3>
+            <p>
+                Diagnostic, mécanique et réparation
+                pour retrouver une conduite sereine.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚘</div>
+            <h3>Vente automobile</h3>
+            <p>
+                Découvrez notre sélection de véhicules
+                d'occasion contrôlés et préparés.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="vehicles" id="vehicules">
+    <h2 class="section-title">Nos véhicules</h2>
+
+    <p class="subtitle">
+        Quelques exemples de véhicules proposés dans notre showroom.
+    </p>
+
+    <div class="grid">
+
+        <div class="car-card">
+            <div class="car-image">🚗</div>
+            <div class="car-info">
+                <h3>Compacte Premium</h3>
+                <p>
+                    Essence · 5 portes · Boîte manuelle
+                    <br>Véhicule fictif de démonstration.
+                </p>
+                <div class="price">12 490 €</div>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <div class="car-image">🚙</div>
+            <div class="car-info">
+                <h3>SUV Confort</h3>
+                <p>
+                    Diesel · 5 places · Climatisation
+                    <br>Véhicule fictif de démonstration.
+                </p>
+                <div class="price">18 900 €</div>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <div class="car-image">🏎️</div>
+            <div class="car-info">
+                <h3>Sport Edition</h3>
+                <p>
+                    Essence · Finition sportive
+                    <br>Véhicule fictif de démonstration.
+                </p>
+                <div class="price">21 500 €</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about">
+    <h2 class="section-title">À propos de Nord Auto</h2>
+
+    <p class="about-content">
+        Chez Nord Auto, nous croyons qu'un bon garage repose
+        sur la confiance, la transparence et le travail bien fait.
+        Notre objectif est de vous proposer un accompagnement
+        personnalisé, que ce soit pour l'entretien de votre voiture
+        ou pour l'achat de votre prochain véhicule.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Contactez-nous</h2>
+
+    <p>
+        Une question ou besoin d'un rendez-vous ?
+        Notre équipe est à votre disposition.
+    </p>
+
+    <p><strong>Adresse :</strong> 25 avenue de l'Automobile, Mons</p>
+    <p><strong>Téléphone :</strong> 065 00 00 00</p>
+    <p><strong>E-mail :</strong> contact@nordauto.example</p>
+
+    <a class="btn" href="mailto:contact@nordauto.example">
+        Nous écrire
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Nord Auto — Concept fictif de démonstration.</p>
+
+    <p style="margin-top:12px">
+        Site créé par
+        <a href="../artemix-portfolio.html">ARTEMIX</a>
+        · <a href="../artemix-portfolio.html#contact">Créer mon site</a>
+    </p>
+</footer>
+
+</body>
+</html>
